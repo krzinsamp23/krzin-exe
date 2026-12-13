@@ -81,10 +81,10 @@ a{color:var(--yellow)}
   <h2>ADMIN LOGIN</h2>
   <p class="muted">Acesso privado de gerenciamento.</p>
   <label for="masterCode">Código mestre</label>
-  <input id="masterCode" type="password" placeholder="Digite seu código mestre">
+  <input id="masterCode" type="password" autocomplete="off" placeholder="Digite seu código mestre">
   <button class="btn full" onclick="enterAdmin()">ACESSAR ADMIN</button>
   <button class="btn secondary full" onclick="backToLogin()">VOLTAR</button>
-  <p id="adminLoginError" class="muted"></p>
+  <p id="adminLoginError" class="muted" role="alert"></p>
  </div>
 </section>
 
@@ -92,7 +92,7 @@ a{color:var(--yellow)}
  <div class="card">
   <p class="eyebrow">CONTROL CENTER</p>
   <h2 style="color:var(--yellow)">KRZIN.EXE ADMIN</h2>
-  <p class="muted">Gerenciamento de licenças.</p>
+  <p class="muted">Gerenciamento de licenças. Sessão válida por até 7 dias.</p>
   <h3>Gerar licença</h3>
   <button class="btn" onclick="adminAction('create',30)">30 DIAS</button>
   <button class="btn" onclick="adminAction('create',90)">90 DIAS</button>
@@ -172,10 +172,23 @@ a{color:var(--yellow)}
 const SUPABASE_URL="https://ultgojjdgiwalptscipn.supabase.co";
 const SUPABASE_KEY="sb_publishable_YITMzt1-edZWNB8cFMU0nQ_zm9OjJQQ";
 const ADMIN_URL=SUPABASE_URL+"/functions/v1/krzin-admin";
+const CUSTOMER_KEY="krzin_saved_license";
+const ADMIN_TOKEN_KEY="krzin_admin_token";
+const ADMIN_EXP_KEY="krzin_admin_expires";
 
 const settings=[["Geral",190],["Ponto vermelho",185],["Mira 2x",180],["Mira 4x",170],["AWM",90],["Olhadinha",100]];
 const training=["Movimentação — 5 minutos","Puxada de capa — 5 minutos","Precisão e controle — 5 minutos","Partida prática"];
 const hud=["Botão de tiro confortável","Mira, pulo e agachar sem sobreposição","Tamanho dos botões revisado","HUD testado no treinamento"];
+
+async function validateLicense(code){
+ const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/validate_license",{
+  method:"POST",
+  headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},
+  body:JSON.stringify({input_code:code})
+ });
+ if(!response.ok)throw new Error("Falha na validação");
+ return await response.json()===true;
+}
 
 async function login(){
  const v=document.getElementById("accessCode").value.trim().toUpperCase();
@@ -183,16 +196,30 @@ async function login(){
  if(!v){error.textContent="Digite seu código.";return}
  error.textContent="Verificando código...";
  try{
-  const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/validate_license",{
-   method:"POST",
-   headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},
-   body:JSON.stringify({input_code:v})
-  });
-  if(!response.ok)throw new Error();
-  const valid=await response.json();
-  if(valid===true){openApp()}
-  else{error.textContent="Código inválido, expirado ou desativado."}
- }catch(e){error.textContent="Não foi possível validar. Tente novamente."}
+  if(await validateLicense(v)){
+   localStorage.setItem(CUSTOMER_KEY,v);
+   openApp();
+  }else{
+   error.textContent="Código inválido, expirado ou desativado.";
+  }
+ }catch(e){
+  error.textContent="Não foi possível validar. Tente novamente.";
+ }
+}
+
+async function restoreCustomerSession(){
+ const saved=localStorage.getItem(CUSTOMER_KEY);
+ if(!saved)return;
+ try{
+  if(await validateLicense(saved)){
+   openApp();
+  }else{
+   localStorage.removeItem(CUSTOMER_KEY);
+   document.getElementById("loginError").textContent="Seu acesso salvo expirou ou foi desativado. Entre novamente.";
+  }
+ }catch(e){
+  document.getElementById("loginError").textContent="Sem conexão para validar seu acesso salvo. Tente entrar novamente.";
+ }
 }
 
 function openApp(){
@@ -202,85 +229,160 @@ function openApp(){
  document.getElementById("app").style.display="block";
  renderAll();
 }
+
 function logout(){
+ localStorage.removeItem(CUSTOMER_KEY);
  document.getElementById("app").style.display="none";
  document.getElementById("login").style.display="block";
  document.getElementById("accessCode").value="";
+ document.getElementById("loginError").textContent="Sessão encerrada.";
 }
+
 function show(id){
  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
  window.scrollTo(0,0);
 }
+
 function showAdminLogin(){
  document.getElementById("login").style.display="none";
  document.getElementById("adminLogin").style.display="block";
+ document.getElementById("adminLoginError").textContent="";
+ const token=localStorage.getItem(ADMIN_TOKEN_KEY);
+ const exp=Number(localStorage.getItem(ADMIN_EXP_KEY)||0);
+ if(token&&exp>Date.now()){
+  document.getElementById("adminLoginError").textContent="Sessão salva encontrada. Validando...";
+  enterAdmin(true);
+ }else{
+  clearAdminToken();
+ }
 }
+
 function backToLogin(){
  document.getElementById("adminLogin").style.display="none";
  document.getElementById("login").style.display="block";
 }
-function enterAdmin(){
- const code=document.getElementById("masterCode").value;
- const error=document.getElementById("adminLoginError");
- if(!code){error.textContent="Digite o código mestre.";return}
- document.getElementById("adminLogin").style.display="none";
- document.getElementById("adminArea").style.display="block";
- adminAction("list");
+
+function clearAdminToken(){
+ localStorage.removeItem(ADMIN_TOKEN_KEY);
+ localStorage.removeItem(ADMIN_EXP_KEY);
 }
-function exitAdmin(){
+
+async function adminFetch(action,extra={}){
+ const token=localStorage.getItem(ADMIN_TOKEN_KEY);
+ const headers={"Content-Type":"application/json","apikey":SUPABASE_KEY};
+ if(token)headers["Authorization"]="Bearer "+token;
+ if(action==="admin_login")headers["x-master-code"]=document.getElementById("masterCode").value;
+ const response=await fetch(ADMIN_URL,{
+  method:"POST",
+  headers,
+  body:JSON.stringify({action,...extra})
+ });
+ const data=await response.json();
+ if(!response.ok){
+  if(response.status===401&&action!=="admin_login")clearAdminToken();
+  throw new Error(data.error||"Erro na operação.");
+ }
+ return data;
+}
+
+async function enterAdmin(useSaved=false){
+ const error=document.getElementById("adminLoginError");
+ const master=document.getElementById("masterCode").value;
+ if(!useSaved&&!master){
+  error.textContent="Digite o código mestre.";
+  return;
+ }
+ error.textContent="Validando acesso administrativo...";
+ try{
+  if(!useSaved){
+   const data=await adminFetch("admin_login");
+   localStorage.setItem(ADMIN_TOKEN_KEY,data.token);
+   localStorage.setItem(ADMIN_EXP_KEY,String(new Date(data.expires_at).getTime()));
+   document.getElementById("masterCode").value="";
+  }
+  const data=await adminFetch("list");
+  document.getElementById("adminLogin").style.display="none";
+  document.getElementById("adminArea").style.display="block";
+  renderLicenseList(data.licenses||[]);
+  document.getElementById("adminResult").textContent="Sessão administrativa ativa.";
+ }catch(e){
+  error.textContent=e.message;
+  if(useSaved){
+   clearAdminToken();
+   document.getElementById("masterCode").value="";
+  }
+ }
+}
+
+async function exitAdmin(){
+ try{
+  if(localStorage.getItem(ADMIN_TOKEN_KEY))await adminFetch("admin_logout");
+ }catch(e){}
+ clearAdminToken();
  document.getElementById("adminArea").style.display="none";
- document.getElementById("adminLogin").style.display="block";
- document.getElementById("masterCode").value="";
+ document.getElementById("adminLogin").style.display="none";
+ document.getElementById("login").style.display="block";
  document.getElementById("licenseList").innerHTML="";
  document.getElementById("adminResult").textContent="";
+ document.getElementById("adminLoginError").textContent="Sessão administrativa encerrada.";
+}
+
+function renderLicenseList(licenses){
+ const list=document.getElementById("licenseList");
+ list.innerHTML="";
+ licenses.forEach(license=>{
+  const item=document.createElement("div");
+  item.className="admin-item";
+  const title=document.createElement("strong");
+  title.textContent=license.code;
+  const status=document.createElement("p");
+  status.className="muted";
+  status.textContent=license.active?"ATIVA":"BLOQUEADA";
+  const expiry=document.createElement("p");
+  expiry.className="muted";
+  expiry.textContent="Validade: "+(license.expires_at||"Vitalícia");
+  const button=document.createElement("button");
+  button.className="btn secondary";
+  button.textContent=license.active?"BLOQUEAR":"DESBLOQUEAR";
+  button.onclick=()=>adminAction("set_active",null,license.code,!license.active);
+  item.append(title,status,expiry,button);
+  list.appendChild(item);
+ });
 }
 
 async function adminAction(action,days,code,active){
- const master=document.getElementById("masterCode").value;
  const result=document.getElementById("adminResult");
- const list=document.getElementById("licenseList");
- if(!master){result.textContent="Código mestre ausente.";return}
  result.textContent="Processando...";
  try{
-  const response=await fetch(ADMIN_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"x-master-code":master},
-   body:JSON.stringify({action,days,code,active})
-  });
-  const data=await response.json();
-  if(!response.ok){result.textContent=data.error||"Erro na operação.";return}
+  const data=await adminFetch(action,{days,code,active});
   if(action==="create"){
    result.textContent="LICENÇA GERADA:\n"+data.license.code+"\nValidade: "+(data.license.expires_at||"Vitalícia");
-  }
-  if(action==="list"){
-   list.innerHTML="";
-   (data.licenses||[]).forEach(license=>{
-    const item=document.createElement("div");
-    item.className="admin-item";
-    const title=document.createElement("strong");
-    title.textContent=license.code;
-    const status=document.createElement("p");
-    status.className="muted";
-    status.textContent=license.active?"ATIVA":"BLOQUEADA";
-    const expiry=document.createElement("p");
-    expiry.className="muted";
-    expiry.textContent="Validade: "+(license.expires_at||"Vitalícia");
-    const button=document.createElement("button");
-    button.className="btn secondary";
-    button.textContent=license.active?"BLOQUEAR":"DESBLOQUEAR";
-    button.onclick=()=>adminAction("set_active",null,license.code,!license.active);
-    item.append(title,status,expiry,button);
-    list.appendChild(item);
-   });
+   await refreshLicenses();
+  }else if(action==="list"){
+   renderLicenseList(data.licenses||[]);
    result.textContent="Licenças carregadas: "+(data.licenses||[]).length;
-  }
-  if(action==="set_active"){
+  }else if(action==="set_active"){
    result.textContent="Status atualizado.";
-   await adminAction("list");
+   await refreshLicenses();
   }
- }catch(e){result.textContent="Erro de conexão com o servidor."}
+ }catch(e){
+  result.textContent=e.message;
+  if(!localStorage.getItem(ADMIN_TOKEN_KEY)){
+   document.getElementById("adminArea").style.display="none";
+   document.getElementById("adminLogin").style.display="block";
+  }
+ }
+}
+
+async function refreshLicenses(){
+ try{
+  const data=await adminFetch("list");
+  renderLicenseList(data.licenses||[]);
+ }catch(e){
+  document.getElementById("adminResult").textContent=e.message;
+ }
 }
 
 function renderSliders(){
@@ -294,6 +396,7 @@ function renderSliders(){
   root.appendChild(wrap);
  });
 }
+
 function saveSettings(){
  const device=document.getElementById("device");
  const name=document.getElementById("presetName");
@@ -309,6 +412,7 @@ function saveSettings(){
  const vals=settings.map(([n],i)=>n+": "+localStorage.getItem("krzin_s_"+i)).join(" • ");
  document.getElementById("savedValues").textContent=(name.value||"Meu perfil")+" — "+vals;
 }
+
 function checkList(rootId,items,prefix){
  const root=document.getElementById(rootId);
  root.innerHTML="";
@@ -316,23 +420,33 @@ function checkList(rootId,items,prefix){
   const key=prefix+i;
   const row=document.createElement("label");
   row.className="task";
-  row.innerHTML=`<input type="checkbox" id="${key}" ${localStorage.getItem(key)==="1"?"checked":""}><span>${item}</span>`;
-  row.querySelector("input").addEventListener("change",e=>{
+  const checkbox=document.createElement("input");
+  checkbox.type="checkbox";
+  checkbox.checked=localStorage.getItem(key)==="1";
+  const span=document.createElement("span");
+  span.textContent=item;
+  if(checkbox.checked)row.classList.add("done");
+  checkbox.addEventListener("change",e=>{
    localStorage.setItem(key,e.target.checked?"1":"0");
+   row.classList.toggle("done",e.target.checked);
    updateProgress();
   });
+  row.append(checkbox,span);
   root.appendChild(row);
  });
 }
+
 function updateProgress(){
  const n=training.filter((_,i)=>localStorage.getItem("train"+i)==="1").length;
  document.getElementById("trainingCount").textContent=n+" de 4 concluídos";
  document.getElementById("progressStat").textContent=n+"/4";
 }
+
 function resetTraining(){
  training.forEach((_,i)=>localStorage.removeItem("train"+i));
  renderAll();
 }
+
 function renderAll(){
  renderSliders();
  document.getElementById("device").value=localStorage.getItem("krzin_device")||"iPhone 13 Pro Max";
@@ -344,9 +458,11 @@ function renderAll(){
  document.getElementById("savedValues").textContent=(localStorage.getItem("krzin_name")||"Meu perfil")+" — "+vals;
  document.getElementById("homeDevice").textContent=document.getElementById("device").value;
 }
-if("serviceWorker" in navigator && location.protocol!=="file:"){
+
+if("serviceWorker" in navigator&&location.protocol!=="file:"){
  navigator.serviceWorker.register("./sw.js").catch(()=>{});
 }
+window.addEventListener("load",restoreCustomerSession);
 </script>
 </body>
 </html>
