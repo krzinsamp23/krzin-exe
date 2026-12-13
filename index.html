@@ -93,9 +93,43 @@ a{color:var(--yellow)}
 </nav>
 </div>
 <script>
-const DEMO_CODE="KRZIN-DEMO-2026";
+const SUPABASE_URL="https://ultgojjdgiwalptscipn.supabase.co";
+const SUPABASE_KEY="sb_publishable_YITMzt1-edZWNB8cFMU0nQ_zm9OjJQQ";
+
 const settings=[["Geral",190],["Ponto vermelho",185],["Mira 2x",180],["Mira 4x",170],["AWM",90],["Olhadinha",100]];
-function login(){const v=document.getElementById("accessCode").value.trim().toUpperCase();if(v===DEMO_CODE){localStorage.setItem("krzinDemoSession","1");openApp()}else document.getElementById("loginError").textContent="Código inválido. Confira e tente novamente."}
+
+async function login(){
+  const v=document.getElementById("accessCode").value.trim().toUpperCase();
+  const error=document.getElementById("loginError");
+  error.textContent="Verificando código...";
+
+  try{
+    const response=await fetch(
+      SUPABASE_URL+"/rest/v1/rpc/validate_license",
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "apikey":SUPABASE_KEY,
+          "Authorization":"Bearer "+SUPABASE_KEY
+        },
+        body:JSON.stringify({input_code:v})
+      }
+    );
+
+    if(!response.ok) throw new Error("Falha na validação");
+
+    const valid=await response.json();
+
+    if(valid===true){
+      openApp();
+    }else{
+      error.textContent="Código inválido, expirado ou desativado.";
+    }
+  }catch(e){
+    error.textContent="Não foi possível validar. Tente novamente.";
+  }
+}
 function openApp(){document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";renderAll()}
 function logout(){localStorage.removeItem("krzinDemoSession");document.getElementById("app").style.display="none";document.getElementById("login").style.display="block"}
 function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));window.scrollTo(0,0)}
@@ -108,6 +142,5 @@ function updateProgress(){const n=training.filter((_,i)=>localStorage.getItem("t
 function resetTraining(){training.forEach((_,i)=>localStorage.removeItem("train"+i));renderAll()}
 function renderAll(){renderSliders();document.getElementById("device").value=localStorage.getItem("krzin_device")||"iPhone 13 Pro Max";document.getElementById("presetName").value=localStorage.getItem("krzin_name")||"Meu perfil rush";checkList("trainingTasks",training,"train");checkList("hudTasks",hud,"hud");updateProgress();const vals=settings.map(([n],i)=>n+": "+(localStorage.getItem("krzin_s_"+i)??settings[i][1])).join(" • ");document.getElementById("savedValues").textContent=(localStorage.getItem("krzin_name")||"Meu perfil")+" — "+vals}
 if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
-if(localStorage.getItem("krzinDemoSession")==="1")openApp();
 </script>
 </body></html>
