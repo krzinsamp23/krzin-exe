@@ -142,5 +142,54 @@ function updateProgress(){const n=training.filter((_,i)=>localStorage.getItem("t
 function resetTraining(){training.forEach((_,i)=>localStorage.removeItem("train"+i));renderAll()}
 function renderAll(){renderSliders();document.getElementById("device").value=localStorage.getItem("krzin_device")||"iPhone 13 Pro Max";document.getElementById("presetName").value=localStorage.getItem("krzin_name")||"Meu perfil rush";checkList("trainingTasks",training,"train");checkList("hudTasks",hud,"hud");updateProgress();const vals=settings.map(([n],i)=>n+": "+(localStorage.getItem("krzin_s_"+i)??settings[i][1])).join(" • ");document.getElementById("savedValues").textContent=(localStorage.getItem("krzin_name")||"Meu perfil")+" — "+vals}
 if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
+
+<section id="krzinAdmin" style="display:none;background:#090b10;color:white;padding:24px;border:1px solid #f5c400;border-radius:16px;margin:20px">
+  <h2 style="color:#f5c400">KRZIN.EXE ADMIN</h2>
+  <p>Painel privado de gerenciamento de licenças.</p>
+
+  <input id="masterCode" type="password" placeholder="Código mestre"
+    style="width:100%;padding:14px;margin:10px 0">
+
+  <button onclick="adminAction('list')">Consultar licenças</button>
+  <button onclick="adminAction('create',30)">Gerar 30 dias</button>
+  <button onclick="adminAction('create',90)">Gerar 90 dias</button>
+  <button onclick="adminAction('create',0)">Gerar vitalícia</button>
+
+  <pre id="adminResult" style="white-space:pre-wrap"></pre>
+</section>
+
+<script>
+const ADMIN_URL = "https://ultgojjdgiwalptscipn.supabase.co/functions/v1/krzin-admin";
+
+async function adminAction(action, days) {
+  const result = document.getElementById("adminResult");
+  const code = document.getElementById("masterCode").value;
+
+  if (!code) {
+    result.textContent = "Digite o código mestre.";
+    return;
+  }
+
+  result.textContent = "Processando...";
+
+  try {
+    const response = await fetch(ADMIN_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": "sb_publishable_YITMzt1-edZWNB8cFMU0nQ_zm9OjJQQ",
+        "x-master-code": code
+      },
+      body: JSON.stringify({ action, days })
+    });
+
+    const data = await response.json();
+    result.textContent = JSON.stringify(data, null, 2);
+  } catch (error) {
+    result.textContent = "Erro de conexão com o servidor.";
+  }
+}
+</script>
+
 </script>
 </body></html>
