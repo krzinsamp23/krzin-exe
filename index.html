@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -10,186 +11,342 @@
 <title>KRZIN.EXE</title>
 <style>
 :root{color-scheme:dark;--bg:#090b10;--panel:#141821;--panel2:#1b202b;--line:#2b3240;--yellow:#f5c400;--muted:#9ba3b3;--white:#f5f6f8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
-button,input,select{font:inherit}button{cursor:pointer}
-header{padding:calc(18px + env(safe-area-inset-top)) 18px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b10ee;backdrop-filter:blur(12px);z-index:3}
-.brand{display:flex;gap:11px;align-items:center}.logo{width:40px;height:40px;border-radius:12px;background:var(--yellow);color:#090b10;display:grid;place-items:center;font-size:21px;font-weight:900}.brand strong{font-size:19px;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.4px;margin-top:3px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:90px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{padding:18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b10ee;z-index:3}
+.brand{display:flex;gap:11px;align-items:center}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--yellow);color:#090b10;display:grid;place-items:center;font-size:21px;font-weight:900}
+.brand strong{font-size:19px;letter-spacing:1px}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.4px;margin-top:3px}
 .status{font-size:10px;color:#8ee6a1;border:1px solid #285a37;border-radius:30px;padding:6px 9px}
-main{max-width:720px;margin:auto;padding:18px 16px 28px}.eyebrow{color:var(--yellow);font-size:11px;letter-spacing:2px;font-weight:800}.page-title{font-size:27px;font-weight:900;margin:7px 0 5px}.sub{color:var(--muted);line-height:1.5;margin:0 0 20px}
+main{max-width:720px;margin:auto;padding:18px 16px 28px}
+.eyebrow{color:var(--yellow);font-size:11px;letter-spacing:2px;font-weight:800}
+.page-title{font-size:27px;font-weight:900;margin:7px 0 5px}
+.sub{color:var(--muted);line-height:1.5;margin:0 0 20px}
 .card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:16px;margin:13px 0}
-.card h3{font-size:14px;margin:0 0 6px;letter-spacing:.4px}.muted{color:var(--muted);font-size:12px;line-height:1.5}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#10141c;border:1px solid var(--line);padding:14px;border-radius:14px}.stat b{display:block;font-size:20px;color:var(--yellow);margin-top:5px}
-.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;background:var(--yellow);color:#101114}.btn.secondary{background:#252c38;color:var(--white);border:1px solid var(--line)}.btn.full{width:100%}
-label{display:block;font-size:12px;color:#dce0e8;margin:15px 0 7px}input,select{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0d1118;color:var(--white);outline:none}
-input[type=range]{padding:0;accent-color:var(--yellow)}.range-head{display:flex;justify-content:space-between;align-items:center;margin-top:15px;font-size:13px}.range-head output{color:var(--yellow);font-weight:800}
-nav{position:fixed;bottom:0;left:0;right:0;padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:#10141bf2;border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:5;backdrop-filter:blur(12px)}
-nav button{background:none;border:0;color:var(--muted);font-size:10px;display:grid;gap:4px;justify-items:center;min-width:55px}nav button span{font-size:19px}nav button.active{color:var(--yellow)}
-.view{display:none}.view.active{display:block}.pill{display:inline-block;color:var(--yellow);background:#39300b;border:1px solid #66550b;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800}
-.task{display:flex;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:19px;height:19px;accent-color:var(--yellow)}.task.done span{text-decoration:line-through;color:var(--muted)}
+.card h3{font-size:14px;margin:0 0 6px}
+.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#10141c;border:1px solid var(--line);padding:14px;border-radius:14px;overflow-wrap:anywhere}
+.stat b{display:block;font-size:18px;color:var(--yellow);margin-top:5px}
+.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;background:var(--yellow);color:#101114;margin:4px 2px}
+.btn.secondary{background:#252c38;color:var(--white);border:1px solid var(--line)}
+.btn.full{width:100%;margin:12px 0}
+label{display:block;font-size:12px;color:#dce0e8;margin:15px 0 7px}
+input,select{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0d1118;color:var(--white);outline:none}
+input[type=range]{padding:0;accent-color:var(--yellow)}
+.range-head{display:flex;justify-content:space-between;align-items:center;margin-top:15px;font-size:13px}
+.range-head output{color:var(--yellow);font-weight:800}
+nav{position:fixed;bottom:0;left:0;right:0;padding:9px 5px;background:#10141bf2;border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:10px;display:grid;gap:4px;justify-items:center;min-width:55px}
+nav button span{font-size:19px}
+nav button.active{color:var(--yellow)}
+.view{display:none}
+.view.active{display:block}
+.task{display:flex;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border:0}
+.task input{width:19px;height:19px;accent-color:var(--yellow)}
+.task.done span{text-decoration:line-through;color:var(--muted)}
 .notice{border-left:3px solid var(--yellow);padding:10px 12px;background:#211d0c;border-radius:0 10px 10px 0;color:#e8dfb5;font-size:11px;line-height:1.5;margin-top:14px}
 footer{text-align:center;color:#697181;font-size:10px;padding:20px}
-#login{max-width:430px;margin:12vh auto;padding:20px}#app{display:none}
+#login,#adminLogin{max-width:430px;margin:10vh auto;padding:20px}
+#app,#adminArea{display:none}
 a{color:var(--yellow)}
+.admin-item{padding:12px;margin:10px 0;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
 @media(min-width:600px){main{padding-top:28px}.page-title{font-size:34px}}
 </style>
 </head>
 <body>
+
 <section id="login">
-  <div class="card" style="padding:24px">
-    <div class="logo" style="width:54px;height:54px;font-size:28px">⌖</div>
-    <p class="eyebrow" style="margin-top:22px">PRECISION • CONTROL • PERFORMANCE</p>
-    <h1 style="font-size:32px;margin:8px 0">KRZIN<span style="color:var(--yellow)">.EXE</span></h1>
-    <p class="muted">Entre no seu painel de configurações e treinamento.</p>
-    <label for="accessCode">Código de demonstração</label>
-    <input id="accessCode" autocomplete="off" autocapitalize="characters" placeholder="Digite seu código">
-    <button class="btn full" style="margin-top:14px" onclick="login()">ENTRAR NO PAINEL</button>
-    <p id="loginError" class="muted" role="alert"></p>
-    <div class="notice">Protótipo: código de demonstração apenas. Ainda não existe autenticação comercial segura.</div>
-  </div>
+ <div class="card" style="padding:24px">
+  <div class="logo" style="width:54px;height:54px;font-size:28px">⌖</div>
+  <p class="eyebrow" style="margin-top:22px">PRECISION • CONTROL • PERFORMANCE</p>
+  <h1 style="font-size:32px;margin:8px 0">KRZIN<span style="color:var(--yellow)">.EXE</span></h1>
+  <p class="muted">Entre no seu painel de configurações e treinamento.</p>
+  <label for="accessCode">Código de acesso</label>
+  <input id="accessCode" autocomplete="off" autocapitalize="characters" placeholder="Digite seu código">
+  <button class="btn full" onclick="login()">ENTRAR NO PAINEL</button>
+  <p id="loginError" class="muted" role="alert"></p>
+  <button class="btn secondary full" onclick="showAdminLogin()">ÁREA ADMINISTRATIVA</button>
+  <div class="notice">Acesso individual validado pelo servidor.</div>
+ </div>
 </section>
+
+<section id="adminLogin" style="display:none">
+ <div class="card">
+  <p class="eyebrow">KRZIN.EXE</p>
+  <h2>ADMIN LOGIN</h2>
+  <p class="muted">Acesso privado de gerenciamento.</p>
+  <label for="masterCode">Código mestre</label>
+  <input id="masterCode" type="password" placeholder="Digite seu código mestre">
+  <button class="btn full" onclick="enterAdmin()">ACESSAR ADMIN</button>
+  <button class="btn secondary full" onclick="backToLogin()">VOLTAR</button>
+  <p id="adminLoginError" class="muted"></p>
+ </div>
+</section>
+
+<section id="adminArea" style="max-width:720px;margin:auto;padding:18px">
+ <div class="card">
+  <p class="eyebrow">CONTROL CENTER</p>
+  <h2 style="color:var(--yellow)">KRZIN.EXE ADMIN</h2>
+  <p class="muted">Gerenciamento de licenças.</p>
+  <h3>Gerar licença</h3>
+  <button class="btn" onclick="adminAction('create',30)">30 DIAS</button>
+  <button class="btn" onclick="adminAction('create',90)">90 DIAS</button>
+  <button class="btn" onclick="adminAction('create',0)">VITALÍCIA</button>
+  <h3 style="margin-top:22px">Licenças cadastradas</h3>
+  <button class="btn secondary" onclick="adminAction('list')">ATUALIZAR LISTA</button>
+  <p id="adminResult" class="muted" aria-live="polite"></p>
+  <div id="licenseList"></div>
+  <button class="btn secondary full" onclick="exitAdmin()">SAIR DO ADMIN</button>
+ </div>
+</section>
+
 <div id="app">
-<header><div class="brand"><div class="logo">⌖</div><div><strong>KRZIN.EXE</strong><small>FREE FIRE CONFIGURATION</small></div></div><span class="status">● LOCAL</span></header>
+<header>
+ <div class="brand"><div class="logo">⌖</div><div><strong>KRZIN.EXE</strong><small>FREE FIRE CONFIGURATION</small></div></div>
+ <span class="status">● ONLINE</span>
+</header>
 <main>
+
 <section id="home" class="view active">
- <p class="eyebrow">CONTROL CENTER</p><div class="page-title">Bem-vindo ao painel.</div><p class="sub">Configure seu perfil, organize seu HUD e acompanhe sua evolução.</p>
- <div class="grid"><div class="stat"><span class="muted">PERFIL ATUAL</span><b id="homeDevice">iPhone 13 Pro Max</b></div><div class="stat"><span class="muted">TREINO CONCLUÍDO</span><b id="progressStat">0/4</b></div></div>
+ <p class="eyebrow">CONTROL CENTER</p>
+ <div class="page-title">Bem-vindo ao painel.</div>
+ <p class="sub">Configure seu perfil, organize seu HUD e acompanhe sua evolução.</p>
+ <div class="grid">
+  <div class="stat"><span class="muted">PERFIL ATUAL</span><b id="homeDevice">iPhone 13 Pro Max</b></div>
+  <div class="stat"><span class="muted">TREINO CONCLUÍDO</span><b id="progressStat">0/4</b></div>
+ </div>
  <div class="card"><h3>CONFIGURAÇÕES</h3><p class="muted">Ajuste seus valores e salve um perfil para testar no jogo.</p><button class="btn" onclick="show('sensi')">ABRIR SENSIBILIDADE</button></div>
  <div class="card"><h3>ROTINA DE EVOLUÇÃO</h3><p class="muted">Treino curto e consistente: movimentação, precisão e controle.</p><button class="btn secondary" onclick="show('training')">VER TREINAMENTO</button></div>
- <div class="notice">Os valores são sugestões editáveis, não garantem headshots nem alteram o funcionamento interno do Free Fire.</div>
+ <div class="notice">Os valores são sugestões editáveis. Não garantem headshots nem alteram o funcionamento interno do Free Fire.</div>
 </section>
+
 <section id="sensi" class="view">
  <p class="eyebrow">PLAYER SETTINGS</p><div class="page-title">Sensibilidade</div><p class="sub">Monte um preset e ajuste manualmente no Free Fire.</p>
  <div class="card">
- <label for="device">Aparelho</label><select id="device" onchange="saveSettings()"><option>iPhone 11</option><option>iPhone 12</option><option selected>iPhone 13 Pro Max</option><option>iPhone 14</option><option>iPhone 15</option><option>Outro</option></select>
- <div id="sliders"></div>
- <label for="presetName">Nome do perfil</label><input id="presetName" value="Meu perfil rush" maxlength="30">
- <button class="btn full" style="margin-top:16px" onclick="saveSettings()">SALVAR PERFIL</button>
- <p id="saveMessage" class="muted" aria-live="polite"></p>
+  <label for="device">Aparelho</label>
+  <select id="device" onchange="saveSettings()">
+   <option>iPhone 11</option><option>iPhone 12</option><option selected>iPhone 13 Pro Max</option><option>iPhone 14</option><option>iPhone 15</option><option>Outro</option>
+  </select>
+  <div id="sliders"></div>
+  <label for="presetName">Nome do perfil</label><input id="presetName" value="Meu perfil rush" maxlength="30">
+  <button class="btn full" onclick="saveSettings()">SALVAR PERFIL</button>
+  <p id="saveMessage" class="muted"></p>
  </div>
  <div class="card"><h3>MEUS VALORES</h3><p class="muted" id="savedValues">Nenhum perfil salvo ainda.</p></div>
 </section>
+
 <section id="hud" class="view">
  <p class="eyebrow">LAYOUT GUIDE</p><div class="page-title">HUD & controles</div><p class="sub">Organize os botões pensando no conforto dos seus dedos.</p>
  <div class="card"><h3>GUIA DE ORGANIZAÇÃO</h3><p class="muted">• Deixe o botão de tiro em uma posição confortável.<br>• Evite sobrepor mira, pulo e agachar.<br>• Ajuste o tamanho gradualmente.<br>• Teste cada mudança no modo de treinamento.</p></div>
  <div class="card"><h3>CHECKLIST DO HUD</h3><div id="hudTasks"></div></div>
 </section>
+
 <section id="training" class="view">
  <p class="eyebrow">PERFORMANCE ROUTINE</p><div class="page-title">Treinamento</div><p class="sub">Marque cada exercício quando terminar.</p>
  <div class="card"><h3>ROTINA DIÁRIA</h3><div id="trainingTasks"></div><p class="muted" id="trainingCount">0 de 4 concluídos</p><button class="btn secondary full" onclick="resetTraining()">REINICIAR ROTINA</button></div>
 </section>
+
 <section id="profile" class="view">
  <p class="eyebrow">PLAYER ACCOUNT</p><div class="page-title">Meu perfil</div>
- <div class="card"><h3>KRZIN.EXE • MVP 1.0</h3><p class="muted">Acesso local de demonstração<br>Plataforma: iOS / Web App<br>Dados: salvos neste navegador</p><button class="btn secondary full" onclick="logout()">SAIR DO PAINEL</button></div>
- <div class="notice">Para vender com segurança, será necessário criar autenticação no servidor, licenças individuais e regras de privacidade. Não use este código local como proteção de pagamento.</div>
+ <div class="card"><h3>KRZIN.EXE • MVP 2.0</h3><p class="muted">Acesso validado pelo servidor<br>Plataforma: iOS / Web App<br>Dados de configuração salvos neste navegador.</p><button class="btn secondary full" onclick="logout()">SAIR DO PAINEL</button></div>
+ <div class="notice">Não compartilhe seu código de acesso.</div>
 </section>
+
 <footer>KRZIN.EXE • PRECISION • CONTROL • PERFORMANCE</footer>
 </main>
 <nav>
-<button class="active" data-view="home" onclick="show('home')"><span>⌂</span>Início</button>
-<button data-view="sensi" onclick="show('sensi')"><span>◎</span>Sensi</button>
-<button data-view="hud" onclick="show('hud')"><span>▦</span>HUD</button>
-<button data-view="training" onclick="show('training')"><span>⌁</span>Treino</button>
-<button data-view="profile" onclick="show('profile')"><span>♙</span>Perfil</button>
+ <button class="active" data-view="home" onclick="show('home')"><span>⌂</span>Início</button>
+ <button data-view="sensi" onclick="show('sensi')"><span>◎</span>Sensi</button>
+ <button data-view="hud" onclick="show('hud')"><span>▦</span>HUD</button>
+ <button data-view="training" onclick="show('training')"><span>⌁</span>Treino</button>
+ <button data-view="profile" onclick="show('profile')"><span>♙</span>Perfil</button>
 </nav>
 </div>
+
 <script>
 const SUPABASE_URL="https://ultgojjdgiwalptscipn.supabase.co";
 const SUPABASE_KEY="sb_publishable_YITMzt1-edZWNB8cFMU0nQ_zm9OjJQQ";
+const ADMIN_URL=SUPABASE_URL+"/functions/v1/krzin-admin";
 
 const settings=[["Geral",190],["Ponto vermelho",185],["Mira 2x",180],["Mira 4x",170],["AWM",90],["Olhadinha",100]];
-
-async function login(){
-  const v=document.getElementById("accessCode").value.trim().toUpperCase();
-  const error=document.getElementById("loginError");
-  error.textContent="Verificando código...";
-
-  try{
-    const response=await fetch(
-      SUPABASE_URL+"/rest/v1/rpc/validate_license",
-      {
-        method:"POST",
-        headers:{
-          "Content-Type":"application/json",
-          "apikey":SUPABASE_KEY,
-          "Authorization":"Bearer "+SUPABASE_KEY
-        },
-        body:JSON.stringify({input_code:v})
-      }
-    );
-
-    if(!response.ok) throw new Error("Falha na validação");
-
-    const valid=await response.json();
-
-    if(valid===true){
-      openApp();
-    }else{
-      error.textContent="Código inválido, expirado ou desativado.";
-    }
-  }catch(e){
-    error.textContent="Não foi possível validar. Tente novamente.";
-  }
-}
-function openApp(){document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";renderAll()}
-function logout(){localStorage.removeItem("krzinDemoSession");document.getElementById("app").style.display="none";document.getElementById("login").style.display="block"}
-function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));window.scrollTo(0,0)}
-function renderSliders(){const root=document.getElementById("sliders");root.innerHTML="";settings.forEach(([name,def],i)=>{const key="krzin_s_"+i;const val=localStorage.getItem(key)??def;const wrap=document.createElement("div");wrap.innerHTML=`<div class="range-head"><label for="${key}">${name}</label><output id="${key}_out">${val}</output></div><input id="${key}" type="range" min="0" max="200" value="${val}" oninput="document.getElementById('${key}_out').value=this.value">`;root.appendChild(wrap)})}
-function saveSettings(){localStorage.setItem("krzin_device",document.getElementById("device").value);localStorage.setItem("krzin_name",document.getElementById("presetName").value);settings.forEach((_,i)=>{const el=document.getElementById("krzin_s_"+i);if(el)localStorage.setItem("krzin_s_"+i,el.value)});document.getElementById("saveMessage").textContent="Perfil salvo neste aparelho.";document.getElementById("homeDevice").textContent=document.getElementById("device").value;const vals=settings.map(([n],i)=>n+": "+localStorage.getItem("krzin_s_"+i)).join(" • ");document.getElementById("savedValues").textContent=(localStorage.getItem("krzin_name")||"Meu perfil")+" — "+vals}
 const training=["Movimentação — 5 minutos","Puxada de capa — 5 minutos","Precisão e controle — 5 minutos","Partida prática"];
 const hud=["Botão de tiro confortável","Mira, pulo e agachar sem sobreposição","Tamanho dos botões revisado","HUD testado no treinamento"];
-function checkList(rootId,items,prefix){const root=document.getElementById(rootId);root.innerHTML="";items.forEach((item,i)=>{const key=prefix+i;const row=document.createElement("label");row.className="task";row.innerHTML=`<input type="checkbox" id="${key}" ${localStorage.getItem(key)==="1"?"checked":""}><span>${item}</span>`;row.querySelector("input").addEventListener("change",e=>{localStorage.setItem(key,e.target.checked?"1":"0");updateProgress()});root.appendChild(row)})}
-function updateProgress(){const n=training.filter((_,i)=>localStorage.getItem("train"+i)==="1").length;document.getElementById("trainingCount").textContent=n+" de 4 concluídos";document.getElementById("progressStat").textContent=n+"/4"}
-function resetTraining(){training.forEach((_,i)=>localStorage.removeItem("train"+i));renderAll()}
-function renderAll(){renderSliders();document.getElementById("device").value=localStorage.getItem("krzin_device")||"iPhone 13 Pro Max";document.getElementById("presetName").value=localStorage.getItem("krzin_name")||"Meu perfil rush";checkList("trainingTasks",training,"train");checkList("hudTasks",hud,"hud");updateProgress();const vals=settings.map(([n],i)=>n+": "+(localStorage.getItem("krzin_s_"+i)??settings[i][1])).join(" • ");document.getElementById("savedValues").textContent=(localStorage.getItem("krzin_name")||"Meu perfil")+" — "+vals}
-if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
 
-<section id="krzinAdmin" style="display:none;background:#090b10;color:white;padding:24px;border:1px solid #f5c400;border-radius:16px;margin:20px">
-  <h2 style="color:#f5c400">KRZIN.EXE ADMIN</h2>
-  <p>Painel privado de gerenciamento de licenças.</p>
+async function login(){
+ const v=document.getElementById("accessCode").value.trim().toUpperCase();
+ const error=document.getElementById("loginError");
+ if(!v){error.textContent="Digite seu código.";return}
+ error.textContent="Verificando código...";
+ try{
+  const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/validate_license",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},
+   body:JSON.stringify({input_code:v})
+  });
+  if(!response.ok)throw new Error();
+  const valid=await response.json();
+  if(valid===true){openApp()}
+  else{error.textContent="Código inválido, expirado ou desativado."}
+ }catch(e){error.textContent="Não foi possível validar. Tente novamente."}
+}
 
-  <input id="masterCode" type="password" placeholder="Código mestre"
-    style="width:100%;padding:14px;margin:10px 0">
+function openApp(){
+ document.getElementById("login").style.display="none";
+ document.getElementById("adminLogin").style.display="none";
+ document.getElementById("adminArea").style.display="none";
+ document.getElementById("app").style.display="block";
+ renderAll();
+}
+function logout(){
+ document.getElementById("app").style.display="none";
+ document.getElementById("login").style.display="block";
+ document.getElementById("accessCode").value="";
+}
+function show(id){
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
+ window.scrollTo(0,0);
+}
+function showAdminLogin(){
+ document.getElementById("login").style.display="none";
+ document.getElementById("adminLogin").style.display="block";
+}
+function backToLogin(){
+ document.getElementById("adminLogin").style.display="none";
+ document.getElementById("login").style.display="block";
+}
+function enterAdmin(){
+ const code=document.getElementById("masterCode").value;
+ const error=document.getElementById("adminLoginError");
+ if(!code){error.textContent="Digite o código mestre.";return}
+ document.getElementById("adminLogin").style.display="none";
+ document.getElementById("adminArea").style.display="block";
+ adminAction("list");
+}
+function exitAdmin(){
+ document.getElementById("adminArea").style.display="none";
+ document.getElementById("adminLogin").style.display="block";
+ document.getElementById("masterCode").value="";
+ document.getElementById("licenseList").innerHTML="";
+ document.getElementById("adminResult").textContent="";
+}
 
-  <button onclick="adminAction('list')">Consultar licenças</button>
-  <button onclick="adminAction('create',30)">Gerar 30 dias</button>
-  <button onclick="adminAction('create',90)">Gerar 90 dias</button>
-  <button onclick="adminAction('create',0)">Gerar vitalícia</button>
-
-  <pre id="adminResult" style="white-space:pre-wrap"></pre>
-</section>
-
-<script>
-const ADMIN_URL = "https://ultgojjdgiwalptscipn.supabase.co/functions/v1/krzin-admin";
-
-async function adminAction(action, days) {
-  const result = document.getElementById("adminResult");
-  const code = document.getElementById("masterCode").value;
-
-  if (!code) {
-    result.textContent = "Digite o código mestre.";
-    return;
+async function adminAction(action,days,code,active){
+ const master=document.getElementById("masterCode").value;
+ const result=document.getElementById("adminResult");
+ const list=document.getElementById("licenseList");
+ if(!master){result.textContent="Código mestre ausente.";return}
+ result.textContent="Processando...";
+ try{
+  const response=await fetch(ADMIN_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"x-master-code":master},
+   body:JSON.stringify({action,days,code,active})
+  });
+  const data=await response.json();
+  if(!response.ok){result.textContent=data.error||"Erro na operação.";return}
+  if(action==="create"){
+   result.textContent="LICENÇA GERADA:\n"+data.license.code+"\nValidade: "+(data.license.expires_at||"Vitalícia");
   }
-
-  result.textContent = "Processando...";
-
-  try {
-    const response = await fetch(ADMIN_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": "sb_publishable_YITMzt1-edZWNB8cFMU0nQ_zm9OjJQQ",
-        "x-master-code": code
-      },
-      body: JSON.stringify({ action, days })
-    });
-
-    const data = await response.json();
-    result.textContent = JSON.stringify(data, null, 2);
-  } catch (error) {
-    result.textContent = "Erro de conexão com o servidor.";
+  if(action==="list"){
+   list.innerHTML="";
+   (data.licenses||[]).forEach(license=>{
+    const item=document.createElement("div");
+    item.className="admin-item";
+    const title=document.createElement("strong");
+    title.textContent=license.code;
+    const status=document.createElement("p");
+    status.className="muted";
+    status.textContent=license.active?"ATIVA":"BLOQUEADA";
+    const expiry=document.createElement("p");
+    expiry.className="muted";
+    expiry.textContent="Validade: "+(license.expires_at||"Vitalícia");
+    const button=document.createElement("button");
+    button.className="btn secondary";
+    button.textContent=license.active?"BLOQUEAR":"DESBLOQUEAR";
+    button.onclick=()=>adminAction("set_active",null,license.code,!license.active);
+    item.append(title,status,expiry,button);
+    list.appendChild(item);
+   });
+   result.textContent="Licenças carregadas: "+(data.licenses||[]).length;
   }
+  if(action==="set_active"){
+   result.textContent="Status atualizado.";
+   await adminAction("list");
+  }
+ }catch(e){result.textContent="Erro de conexão com o servidor."}
+}
+
+function renderSliders(){
+ const root=document.getElementById("sliders");
+ root.innerHTML="";
+ settings.forEach(([name,def],i)=>{
+  const key="krzin_s_"+i;
+  const val=localStorage.getItem(key)??def;
+  const wrap=document.createElement("div");
+  wrap.innerHTML=`<div class="range-head"><label for="${key}">${name}</label><output id="${key}_out">${val}</output></div><input id="${key}" type="range" min="0" max="200" value="${val}" oninput="document.getElementById('${key}_out').value=this.value">`;
+  root.appendChild(wrap);
+ });
+}
+function saveSettings(){
+ const device=document.getElementById("device");
+ const name=document.getElementById("presetName");
+ if(!device||!name)return;
+ localStorage.setItem("krzin_device",device.value);
+ localStorage.setItem("krzin_name",name.value);
+ settings.forEach((_,i)=>{
+  const el=document.getElementById("krzin_s_"+i);
+  if(el)localStorage.setItem("krzin_s_"+i,el.value);
+ });
+ document.getElementById("saveMessage").textContent="Perfil salvo neste aparelho.";
+ document.getElementById("homeDevice").textContent=device.value;
+ const vals=settings.map(([n],i)=>n+": "+localStorage.getItem("krzin_s_"+i)).join(" • ");
+ document.getElementById("savedValues").textContent=(name.value||"Meu perfil")+" — "+vals;
+}
+function checkList(rootId,items,prefix){
+ const root=document.getElementById(rootId);
+ root.innerHTML="";
+ items.forEach((item,i)=>{
+  const key=prefix+i;
+  const row=document.createElement("label");
+  row.className="task";
+  row.innerHTML=`<input type="checkbox" id="${key}" ${localStorage.getItem(key)==="1"?"checked":""}><span>${item}</span>`;
+  row.querySelector("input").addEventListener("change",e=>{
+   localStorage.setItem(key,e.target.checked?"1":"0");
+   updateProgress();
+  });
+  root.appendChild(row);
+ });
+}
+function updateProgress(){
+ const n=training.filter((_,i)=>localStorage.getItem("train"+i)==="1").length;
+ document.getElementById("trainingCount").textContent=n+" de 4 concluídos";
+ document.getElementById("progressStat").textContent=n+"/4";
+}
+function resetTraining(){
+ training.forEach((_,i)=>localStorage.removeItem("train"+i));
+ renderAll();
+}
+function renderAll(){
+ renderSliders();
+ document.getElementById("device").value=localStorage.getItem("krzin_device")||"iPhone 13 Pro Max";
+ document.getElementById("presetName").value=localStorage.getItem("krzin_name")||"Meu perfil rush";
+ checkList("trainingTasks",training,"train");
+ checkList("hudTasks",hud,"hud");
+ updateProgress();
+ const vals=settings.map(([n],i)=>n+": "+(localStorage.getItem("krzin_s_"+i)??settings[i][1])).join(" • ");
+ document.getElementById("savedValues").textContent=(localStorage.getItem("krzin_name")||"Meu perfil")+" — "+vals;
+ document.getElementById("homeDevice").textContent=document.getElementById("device").value;
+}
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+ navigator.serviceWorker.register("./sw.js").catch(()=>{});
 }
 </script>
-
-</script>
-</body></html>
+</body>
+</html>
