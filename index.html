@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -172,8 +173,10 @@ const SUPABASE_URL="https://ultgojjdgiwalptscipn.supabase.co";
 const SUPABASE_KEY="sb_publishable_YITMzt1-edZWNB8cFMU0nQ_zm9OjJQQ";
 const ADMIN_URL=SUPABASE_URL+"/functions/v1/krzin-admin";
 const CUSTOMER_KEY="krzin_saved_license";
+const CUSTOMER_VALIDATED_KEY="krzin_license_validated";
 const ADMIN_TOKEN_KEY="krzin_admin_token";
 const ADMIN_EXP_KEY="krzin_admin_expires";
+const OFFLINE_GRACE=24*60*60*1000;
 
 const settings=[["Geral",190],["Ponto vermelho",185],["Mira 2x",180],["Mira 4x",170],["AWM",90],["Olhadinha",100]];
 const training=["Movimentação — 5 minutos","Puxada de capa — 5 minutos","Precisão e controle — 5 minutos","Partida prática"];
@@ -197,8 +200,11 @@ async function login(){
  try{
   if(await validateLicense(v)){
    localStorage.setItem(CUSTOMER_KEY,v);
+   localStorage.setItem(CUSTOMER_VALIDATED_KEY,String(Date.now()));
    openApp();
   }else{
+   localStorage.removeItem(CUSTOMER_KEY);
+   localStorage.removeItem(CUSTOMER_VALIDATED_KEY);
    error.textContent="Código inválido, expirado ou desativado.";
   }
  }catch(e){
@@ -209,15 +215,29 @@ async function login(){
 async function restoreCustomerSession(){
  const saved=localStorage.getItem(CUSTOMER_KEY);
  if(!saved)return;
+
+ const error=document.getElementById("loginError");
+ error.textContent="Restaurando seu acesso...";
+
  try{
-  if(await validateLicense(saved)){
+  const valid=await validateLicense(saved);
+  if(valid){
+   localStorage.setItem(CUSTOMER_VALIDATED_KEY,String(Date.now()));
    openApp();
   }else{
    localStorage.removeItem(CUSTOMER_KEY);
-   document.getElementById("loginError").textContent="Seu acesso salvo expirou ou foi desativado. Entre novamente.";
+   localStorage.removeItem(CUSTOMER_VALIDATED_KEY);
+   error.textContent="Seu acesso expirou ou foi desativado. Entre novamente.";
   }
  }catch(e){
-  document.getElementById("loginError").textContent="Sem conexão para validar seu acesso salvo. Tente entrar novamente.";
+  const last=Number(localStorage.getItem(CUSTOMER_VALIDATED_KEY)||0);
+  const age=Date.now()-last;
+
+  if(last>0 && age>=0 && age<OFFLINE_GRACE){
+   openApp();
+  }else{
+   error.textContent="Sem conexão para validar. Sua licença continua salva. Conecte-se à internet e tente novamente.";
+  }
  }
 }
 
@@ -231,6 +251,7 @@ function openApp(){
 
 function logout(){
  localStorage.removeItem(CUSTOMER_KEY);
+ localStorage.removeItem(CUSTOMER_VALIDATED_KEY);
  document.getElementById("app").style.display="none";
  document.getElementById("login").style.display="block";
  document.getElementById("accessCode").value="";
